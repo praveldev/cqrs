@@ -8,7 +8,7 @@ description: "CQRS for pravel (Rust), the counterpart of @nestjs/cqrs. Use for C
 ## Install
 
 ```toml
-pravel-cqrs = { git = "https://github.com/praveldev/cqrs" }
+pravel-cqrs = "0.1.0"
 ```
 
 Or `pravel add pravel-cqrs`. No features. Testing also needs `pravel-testing`.

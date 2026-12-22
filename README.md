@@ -1,4 +1,4 @@
-![Pravel CQRS: commands, queries, events and sagas](assets/banner.png)
+![Pravel CQRS: commands, queries, events and sagas](https://raw.githubusercontent.com/praveldev/cqrs/main/assets/banner.png)
 
 # Pravel CQRS
 
@@ -6,12 +6,12 @@
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 [![Rust 1.100+](https://img.shields.io/badge/rust-1.100%2B-orange.svg)](Cargo.toml)
 
-> **Status: in development and not ready for production.** `pravel-cqrs` is an extension of [Pravel](https://github.com/praveldev/pravel), a Rust framework with the structure of NestJS. It is not on crates.io, and its API may change before 1.0.
+> **Status: in development and not ready for production.** `pravel-cqrs` is an extension of [Pravel](https://github.com/praveldev/pravel), a Rust framework with the structure of NestJS. Its API may change before 1.0.
 
 `pravel-cqrs` is the counterpart of `@nestjs/cqrs`: commands, queries, events and sagas. Every Rust block on this page is a doctest.
 
 ```toml
-pravel-cqrs = { git = "https://github.com/praveldev/cqrs" }
+pravel-cqrs = "0.1.0"
 ```
 
 ## A command and what follows
