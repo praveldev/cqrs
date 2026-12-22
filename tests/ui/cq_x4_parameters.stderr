@@ -1,0 +1,32 @@
+error[E0593]: closure is expected to take 1 argument, but it takes 0 arguments
+  --> tests/ui/cq_x4_parameters.rs:17:14
+   |
+13 | #[injectable]
+   | ------------- in this attribute macro expansion
+...
+17 |     async fn count() -> Result<()> {
+   |              ^^^^^
+   |              |
+   |              expected closure that takes 1 argument
+   |              takes 0 arguments
+   |
+   = note: this error originates in the attribute macro `injectable` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: consider changing the closure to take and ignore the expected argument
+   |
+17 -     async fn count() -> Result<()> {
+17 +     async fn |_|() -> Result<()> {
+   |
+
+error[E0593]: closure is expected to take 1 argument, but it takes 2 arguments
+  --> tests/ui/cq_x4_parameters.rs:27:14
+   |
+23 | #[injectable]
+   | ------------- in this attribute macro expansion
+...
+27 |     async fn count(_first: u8, _second: u8) {}
+   |              ^^^^^
+   |              |
+   |              expected closure that takes 1 argument
+   |              takes 2 arguments
+   |
+   = note: this error originates in the attribute macro `injectable` (in Nightly builds, run with -Z macro-backtrace for more info)

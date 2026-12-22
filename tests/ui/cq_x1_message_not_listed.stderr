@@ -1,0 +1,141 @@
+error[E0277]: `PlaceOrder` does not include `CancelOrder`
+  --> tests/ui/cq_x1_message_not_listed.rs:31:25
+   |
+31 |     let _ = one.execute(CancelOrder).await;
+   |                 ------- ^^^^^^^^^^^ this bus cannot send it
+   |                 |
+   |                 required by a bound introduced by this call
+   |
+help: the trait `pravel_cqrs::message::sealed::ListedIn<PlaceOrder, _>` is not implemented for `CancelOrder`
+  --> tests/ui/cq_x1_message_not_listed.rs:12:1
+   |
+12 | struct CancelOrder;
+   | ^^^^^^^^^^^^^^^^^^
+   = note: name every message that the class sends: `CommandBus<(PlaceOrder, CancelOrder)>`
+   = note: required for `PlaceOrder` to implement `Includes<CancelOrder, _>`
+note: required by a bound in `CommandBus::<L>::execute`
+  --> src/bus.rs
+   |
+   | impl<L: Commands> CommandBus<L> {
+...
+   |     pub async fn execute<C: Command, At>(&self, command: C) -> Result<C::Output>
+   |     where
+   |         L: Includes<C, At>,
+   |            ^^^^^^^^^^^^^^^ required by this bound in `CommandBus::<L>::execute`
+
+error[E0277]: `PlaceOrder` does not include `CancelOrder`
+  --> tests/ui/cq_x1_message_not_listed.rs:31:13
+   |
+31 |     let _ = one.execute(CancelOrder).await;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^ this bus cannot send it
+   |
+help: the trait `pravel_cqrs::message::sealed::ListedIn<PlaceOrder, _>` is not implemented for `CancelOrder`
+  --> tests/ui/cq_x1_message_not_listed.rs:12:1
+   |
+12 | struct CancelOrder;
+   | ^^^^^^^^^^^^^^^^^^
+   = note: name every message that the class sends: `CommandBus<(PlaceOrder, CancelOrder)>`
+   = note: required for `PlaceOrder` to implement `Includes<CancelOrder, _>`
+note: required by a bound in `CommandBus::<L>::execute`
+  --> src/bus.rs
+   |
+   | impl<L: Commands> CommandBus<L> {
+...
+   |     pub async fn execute<C: Command, At>(&self, command: C) -> Result<C::Output>
+   |     where
+   |         L: Includes<C, At>,
+   |            ^^^^^^^^^^^^^^^ required by this bound in `CommandBus::<L>::execute`
+
+error[E0277]: `PlaceOrder` does not include `CancelOrder`
+  --> tests/ui/cq_x1_message_not_listed.rs:31:38
+   |
+31 |     let _ = one.execute(CancelOrder).await;
+   |                                      ^^^^^ this bus cannot send it
+   |
+help: the trait `pravel_cqrs::message::sealed::ListedIn<PlaceOrder, _>` is not implemented for `CancelOrder`
+  --> tests/ui/cq_x1_message_not_listed.rs:12:1
+   |
+12 | struct CancelOrder;
+   | ^^^^^^^^^^^^^^^^^^
+   = note: name every message that the class sends: `CommandBus<(PlaceOrder, CancelOrder)>`
+   = note: required for `PlaceOrder` to implement `Includes<CancelOrder, _>`
+note: required by a bound in `CommandBus::<L>::execute`
+  --> src/bus.rs
+   |
+   | impl<L: Commands> CommandBus<L> {
+...
+   |     pub async fn execute<C: Command, At>(&self, command: C) -> Result<C::Output>
+   |     where
+   |         L: Includes<C, At>,
+   |            ^^^^^^^^^^^^^^^ required by this bound in `CommandBus::<L>::execute`
+
+error[E0277]: `(GetOrder, GetOrder)` does not include `ListOrders`
+  --> tests/ui/cq_x1_message_not_listed.rs:32:25
+   |
+32 |     let _ = two.execute(ListOrders).await;
+   |                 ------- ^^^^^^^^^^ this bus cannot send it
+   |                 |
+   |                 required by a bound introduced by this call
+   |
+help: the trait `pravel_cqrs::message::sealed::ListedIn<(GetOrder, GetOrder), _>` is not implemented for `ListOrders`
+  --> tests/ui/cq_x1_message_not_listed.rs:24:1
+   |
+24 | struct ListOrders;
+   | ^^^^^^^^^^^^^^^^^
+   = note: name every message that the class sends: `CommandBus<((GetOrder, GetOrder), ListOrders)>`
+   = note: required for `(GetOrder, GetOrder)` to implement `Includes<ListOrders, _>`
+note: required by a bound in `QueryBus::<L>::execute`
+  --> src/bus.rs
+   |
+   | impl<L: Queries> QueryBus<L> {
+...
+   |     pub async fn execute<Q: Query, At>(&self, query: Q) -> Result<Q::Output>
+   |     where
+   |         L: Includes<Q, At>,
+   |            ^^^^^^^^^^^^^^^ required by this bound in `QueryBus::<L>::execute`
+
+error[E0277]: `(GetOrder, GetOrder)` does not include `ListOrders`
+  --> tests/ui/cq_x1_message_not_listed.rs:32:13
+   |
+32 |     let _ = two.execute(ListOrders).await;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^ this bus cannot send it
+   |
+help: the trait `pravel_cqrs::message::sealed::ListedIn<(GetOrder, GetOrder), _>` is not implemented for `ListOrders`
+  --> tests/ui/cq_x1_message_not_listed.rs:24:1
+   |
+24 | struct ListOrders;
+   | ^^^^^^^^^^^^^^^^^
+   = note: name every message that the class sends: `CommandBus<((GetOrder, GetOrder), ListOrders)>`
+   = note: required for `(GetOrder, GetOrder)` to implement `Includes<ListOrders, _>`
+note: required by a bound in `QueryBus::<L>::execute`
+  --> src/bus.rs
+   |
+   | impl<L: Queries> QueryBus<L> {
+...
+   |     pub async fn execute<Q: Query, At>(&self, query: Q) -> Result<Q::Output>
+   |     where
+   |         L: Includes<Q, At>,
+   |            ^^^^^^^^^^^^^^^ required by this bound in `QueryBus::<L>::execute`
+
+error[E0277]: `(GetOrder, GetOrder)` does not include `ListOrders`
+  --> tests/ui/cq_x1_message_not_listed.rs:32:37
+   |
+32 |     let _ = two.execute(ListOrders).await;
+   |                                     ^^^^^ this bus cannot send it
+   |
+help: the trait `pravel_cqrs::message::sealed::ListedIn<(GetOrder, GetOrder), _>` is not implemented for `ListOrders`
+  --> tests/ui/cq_x1_message_not_listed.rs:24:1
+   |
+24 | struct ListOrders;
+   | ^^^^^^^^^^^^^^^^^
+   = note: name every message that the class sends: `CommandBus<((GetOrder, GetOrder), ListOrders)>`
+   = note: required for `(GetOrder, GetOrder)` to implement `Includes<ListOrders, _>`
+note: required by a bound in `QueryBus::<L>::execute`
+  --> src/bus.rs
+   |
+   | impl<L: Queries> QueryBus<L> {
+...
+   |     pub async fn execute<Q: Query, At>(&self, query: Q) -> Result<Q::Output>
+   |     where
+   |         L: Includes<Q, At>,
+   |            ^^^^^^^^^^^^^^^ required by this bound in `QueryBus::<L>::execute`

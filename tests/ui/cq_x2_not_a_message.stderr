@@ -1,0 +1,98 @@
+error[E0277]: `Plain` is not a command
+  --> tests/ui/cq_x2_not_a_message.rs:11:19
+   |
+11 | fn commands(_bus: CommandBus<Plain>) {}
+   |                   ^^^^^^^^^^^^^^^^^ not a command
+   |
+help: the trait `pravel_cqrs::Command` is not implemented for `Plain`
+  --> tests/ui/cq_x2_not_a_message.rs:8:1
+   |
+ 8 | struct Plain;
+   | ^^^^^^^^^^^^
+   = note: write `impl Command for Plain { type Output = ..; }`
+   = help: the following other types implement trait `Commands`:
+             (T₁, T₂, …, Tₙ) for tuples of arity 1 up to and including 16
+   = note: required for `Plain` to implement `Commands`
+note: required by a bound in `CommandBus`
+  --> src/bus.rs
+   |
+   | pub struct CommandBus<L: Commands> {
+   |                          ^^^^^^^^ required by this bound in `CommandBus`
+
+error[E0277]: `Plain` is not a query
+  --> tests/ui/cq_x2_not_a_message.rs:14:18
+   |
+14 | fn queries(_bus: QueryBus<Plain>) {}
+   |                  ^^^^^^^^^^^^^^^ not a query
+   |
+help: the trait `pravel_cqrs::Query` is not implemented for `Plain`
+  --> tests/ui/cq_x2_not_a_message.rs:8:1
+   |
+ 8 | struct Plain;
+   | ^^^^^^^^^^^^
+   = note: write `impl Query for Plain { type Output = ..; }`
+   = help: the following other types implement trait `Queries`:
+             (T₁, T₂, …, Tₙ) for tuples of arity 1 up to and including 16
+   = note: required for `Plain` to implement `Queries`
+note: required by a bound in `QueryBus`
+  --> src/bus.rs
+   |
+   | pub struct QueryBus<L: Queries> {
+   |                        ^^^^^^^ required by this bound in `QueryBus`
+
+error[E0277]: `Plain` is not a command
+  --> tests/ui/cq_x2_not_a_message.rs:18:23
+   |
+18 |     command_handler().bind(found, "a", |_: Plain| async { pravel::Result::<()>::Ok(()) });
+   |                       ^^^^ not a command
+   |
+help: the trait `pravel_cqrs::Command` is not implemented for `Plain`
+  --> tests/ui/cq_x2_not_a_message.rs:8:1
+   |
+ 8 | struct Plain;
+   | ^^^^^^^^^^^^
+   = note: write `impl Command for Plain { type Output = ..; }`
+note: required by a bound in `CommandHandler::bind`
+  --> src/handler.rs
+   |
+   | impl CommandHandler {
+...
+   |     pub fn bind<C, F, Fut, E>(self, found: &mut Discovered, handler: &'static str, run: F)
+   |     where
+   |         C: Command,
+   |            ^^^^^^^ required by this bound in `CommandHandler::bind`
+
+error[E0277]: `Plain` is not a command
+  --> tests/ui/cq_x2_not_a_message.rs:18:5
+   |
+18 |     command_handler().bind(found, "a", |_: Plain| async { pravel::Result::<()>::Ok(()) });
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not a command
+   |
+help: the trait `pravel_cqrs::Command` is not implemented for `Plain`
+  --> tests/ui/cq_x2_not_a_message.rs:8:1
+   |
+ 8 | struct Plain;
+   | ^^^^^^^^^^^^
+   = note: write `impl Command for Plain { type Output = ..; }`
+
+error[E0277]: `Plain` is not an event
+  --> tests/ui/cq_x2_not_a_message.rs:19:22
+   |
+19 |     events_handler().bind(found, "b", |_: Plain| async {});
+   |                      ^^^^ not an event
+   |
+help: the trait `pravel_cqrs::Event` is not implemented for `Plain`
+  --> tests/ui/cq_x2_not_a_message.rs:8:1
+   |
+ 8 | struct Plain;
+   | ^^^^^^^^^^^^
+   = note: write `impl Event for Plain {}`
+note: required by a bound in `EventsHandler::bind`
+  --> src/handler.rs
+   |
+   | impl EventsHandler {
+...
+   |     pub fn bind<E, F, Fut>(self, found: &mut Discovered, handler: &'static str, run: F)
+   |     where
+   |         E: Event,
+   |            ^^^^^ required by this bound in `EventsHandler::bind`
